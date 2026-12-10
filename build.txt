@@ -1,0 +1,3 @@
+dentro do terminal do vs:
+
+msbuild ".\Chaos Ransomware\Chaos Ransomware.csproj" /p:Configuration=Release /p:Platform=x64 /p:OutputPath=".\dist\Chaos Ransomware"

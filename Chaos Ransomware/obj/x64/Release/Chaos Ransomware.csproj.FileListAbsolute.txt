@@ -1,0 +1,13 @@
+C:\Users\ocorv\OneDrive\Desktop\Win32.Ransomware.Chaos.e\Chaos Ransomware\obj\x64\Release\Chaos Ransomware.csproj.AssemblyReference.cache
+C:\Users\ocorv\OneDrive\Desktop\Win32.Ransomware.Chaos.e\Chaos Ransomware\obj\x64\Release\Ryuk.Net.advancedSettingForm.resources
+C:\Users\ocorv\OneDrive\Desktop\Win32.Ransomware.Chaos.e\Chaos Ransomware\obj\x64\Release\CustomWindowsForm.BlackForm.resources
+C:\Users\ocorv\OneDrive\Desktop\Win32.Ransomware.Chaos.e\Chaos Ransomware\obj\x64\Release\Ryuk.Net.extensions.resources
+C:\Users\ocorv\OneDrive\Desktop\Win32.Ransomware.Chaos.e\Chaos Ransomware\obj\x64\Release\CustomWindowsForm.Form2.resources
+C:\Users\ocorv\OneDrive\Desktop\Win32.Ransomware.Chaos.e\Chaos Ransomware\obj\x64\Release\Chaos_Ransomware.Properties.Resources.resources
+C:\Users\ocorv\OneDrive\Desktop\Win32.Ransomware.Chaos.e\Chaos Ransomware\obj\x64\Release\Chaos Ransomware.csproj.GenerateResource.cache
+C:\Users\ocorv\OneDrive\Desktop\Win32.Ransomware.Chaos.e\Chaos Ransomware\dist\Chaos Ransomware\Chaos Ransomware Builder v5.2.exe.config
+C:\Users\ocorv\OneDrive\Desktop\Win32.Ransomware.Chaos.e\Chaos Ransomware\dist\Chaos Ransomware\Chaos Ransomware Builder v5.2.exe
+C:\Users\ocorv\OneDrive\Desktop\Win32.Ransomware.Chaos.e\Chaos Ransomware\dist\Chaos Ransomware\System.Resources.Extensions.dll
+C:\Users\ocorv\OneDrive\Desktop\Win32.Ransomware.Chaos.e\Chaos Ransomware\obj\x64\Release\Chaos Ransomware.csproj.CoreCompileInputs.cache
+C:\Users\ocorv\OneDrive\Desktop\Win32.Ransomware.Chaos.e\Chaos Ransomware\obj\x64\Release\Chaos Ra.C2D2D9BE.Up2Date
+C:\Users\ocorv\OneDrive\Desktop\Win32.Ransomware.Chaos.e\Chaos Ransomware\obj\x64\Release\Chaos Ransomware Builder v5.2.exe
