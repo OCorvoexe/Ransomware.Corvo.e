@@ -1,0 +1,5 @@
+# CyberNeurova per-project state. These are generated and machine-specific:
+# file snapshots for rollback, and derived caches. Committing them is noise.
+# (Agent memory is NOT here — it lives outside the repository entirely.)
+versions/
+cache/

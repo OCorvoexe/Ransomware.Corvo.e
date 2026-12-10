@@ -23,45 +23,31 @@ $bytes = [System.IO.File]::ReadAllBytes($InputFile)
 $originalSize = $bytes.Length
 Write-Host "Tamanho original: $originalSize bytes" -ForegroundColor Green
 
-# 1. ADICIONAR PADDING NO INÍCIO (antes do MZ header)
-# Isso altera o offset do PE header e muda completamente o hash
-$paddingSize = Get-Random -Minimum 512 -Maximum 4096
-$padding = New-Object byte[] $paddingSize
-$rng = New-Object System.Random
-$rng.NextBytes($padding)
-
-# Criar novo array com padding + conteúdo original
-$newBytes = New-Object byte[] ($paddingSize + $originalSize)
-[Array]::Copy($padding, 0, $newBytes, 0, $paddingSize)
-[Array]::Copy($bytes, 0, $newBytes, $paddingSize, $originalSize)
-
-Write-Host "Padding adicionado: $paddingSize bytes" -ForegroundColor Green
-
-# 2. MODIFICAR O PE HEADER PARA MUDAR ASSINATURA
+# 1. MODIFICAR O PE HEADER PARA MUDAR ASSINATURA
 # Encontrar o offset do PE header
-$peOffset = [BitConverter]::ToInt32($newBytes, $paddingSize + 60)
-Write-Host "PE Header offset (relativo): $peOffset" -ForegroundColor Green
+$peOffset = [BitConverter]::ToInt32($bytes, 60)
+Write-Host "PE Header offset: $peOffset" -ForegroundColor Green
 
 # Modificar campos não críticos do PE header
 # Machine type já está correto (x64 = 0x8664)
 # Vamos modificar o timestamp para um valor diferente
-$timestampOffset = $paddingSize + $peOffset + 4
+$timestampOffset = $peOffset + 4
 $newTimestamp = Get-Random -Minimum 1000000000 -Maximum 2000000000
 $timestampBytes = [BitConverter]::GetBytes([uint32]$newTimestamp)
-[Array]::Copy($timestampBytes, 0, $newBytes, $timestampOffset, 4)
+[Array]::Copy($timestampBytes, 0, $bytes, $timestampOffset, 4)
 
 Write-Host "Timestamp modificado: $newTimestamp" -ForegroundColor Green
 
-# 3. ADICIONAR DADOS ALEATÓRIOS NO FINAL DO ARQUIVO
+# 2. ADICIONAR DADOS ALEATÓRIOS NO FINAL DO ARQUIVO
 # Isso muda o hash final sem afetar a execução
 $trailingSize = Get-Random -Minimum 1024 -Maximum 8192
 $trailingData = New-Object byte[] $trailingSize
 $rng.NextBytes($trailingData)
 
 # Combinar tudo
-$finalBytes = New-Object byte[] ($newBytes.Length + $trailingSize)
-[Array]::Copy($newBytes, 0, $finalBytes, 0, $newBytes.Length)
-[Array]::Copy($trailingData, 0, $finalBytes, $newBytes.Length, $trailingSize)
+$finalBytes = New-Object byte[] ($bytes.Length + $trailingSize)
+[Array]::Copy($bytes, 0, $finalBytes, 0, $bytes.Length)
+[Array]::Copy($trailingData, 0, $finalBytes, $bytes.Length, $trailingSize)
 
 Write-Host "Dados aleatórios adicionados no final: $trailingSize bytes" -ForegroundColor Green
 
